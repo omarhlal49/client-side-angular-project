@@ -1,0 +1,22 @@
+<div class="alert" [ngClass]="{ 'alert-success': server().online, 'alert-danger': !server().online }">
+  <div class="d-flex justify-content-between align-items-center server-row">
+    <div>
+      <strong>{{ server().name }}</strong>
+      <div>
+        @if (server().online) {
+          <span>Online</span>
+        } @else {
+          <span>Offline</span>
+        }
+      </div>
+    </div>
+    <div class="server-actions">
+      <button type="button" class="btn btn-sm btn-primary" (click)="toggle.emit()">
+        {{ server().online ? 'Stop' : 'Start' }}
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove.emit()">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

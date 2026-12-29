@@ -1,0 +1,32 @@
+<div class="container pt-3 pb-5">
+  <h2>My servers ({{ servers().length }})</h2>
+  <p class="text-muted">{{ onlineCount() }} online</p>
+
+  <div class="form-inline mb-4 add-server-form">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="New server name"
+      aria-label="New server name"
+      [(ngModel)]="newServerName"
+    />
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="!newServerName().trim()"
+      (click)="addServer()"
+    >
+      Add server
+    </button>
+  </div>
+
+  @for (server of servers(); track $index) {
+    <app-server-item
+      [server]="server"
+      (toggle)="onToggle($index)"
+      (remove)="onRemove($index)"
+    />
+  } @empty {
+    <p class="alert alert-secondary">No servers yet.</p>
+  }
+</div>

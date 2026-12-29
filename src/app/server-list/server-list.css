@@ -1,0 +1,2 @@
+.add-server-form { display: flex; gap: 0.75rem; align-items: center; }
+.add-server-form input { min-width: 220px; }

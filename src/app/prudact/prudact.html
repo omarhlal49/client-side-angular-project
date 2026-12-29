@@ -1,0 +1,17 @@
+<h2>Angular Routing Exercise</h2>
+
+<p>Product ID: {{ id() }}</p>
+<p>Search: {{ search() }}</p>
+
+<hr>
+
+<a routerLink="/prudact/15">Product 15</a>
+<br>
+
+<a routerLink="/prudact/20">Product 20</a>
+<br>
+
+<a routerLink="/prudact/30"
+   [queryParams]="{search: 'angular'}">
+  Product 30 - Angular
+</a>
